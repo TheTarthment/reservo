@@ -580,5 +580,6 @@ body.dark-mode {
 }
 .nav-fechas.modo-agenda #btn-anterior,
 .nav-fechas.modo-agenda #btn-siguiente,
-.nav-fechas.modo-agenda .btn-hoy { visibility: hidden; }
+.nav-fechas.modo-agenda .btn-hoy { display: none; }
+.nav-fechas.modo-agenda h2 { min-width: 0 !important; text-align: left !important; }
 button, input, select, textarea { font-family: inherit; }
