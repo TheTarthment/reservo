@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea tu cuenta en Reservo">
+    <title>Reservo · Crear cuenta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%234f46e5%22/%3E%3Cpath d=%22M9 23V9h7a4.5 4.5 0 0 1 0 9h-7m7 0 5 5%22 stroke=%22white%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css?v=2.0">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-hero">
+            <div class="brand"><span class="brand-mark">R</span><span class="brand-name">Reservo</span></div>
+            <h1>Tu sala de estudio, reservada en segundos.</h1>
+            <p>Revisa la disponibilidad de todas las salas del campus, evita choques de horario y lleva tu agenda en un solo lugar.</p>
+            <ul class="hero-points">
+                <li><i class="fa-solid fa-calendar-check"></i> Vistas de mes, semana, día y agenda</li>
+                <li><i class="fa-solid fa-shield-halved"></i> Sin reservas duplicadas</li>
+                <li><i class="fa-solid fa-moon"></i> Modo claro y oscuro</li>
+            </ul>
+        </div>
+        <div class="login-container">
+            
+            <!-- Formulario de registro de usuarios -->
+            <form id="form" action="index.html" method="post">
+                <h2><i class="fa-solid fa-user-plus"></i> Registrarse</h2>
+                <div class="input-group">
+                    <label for="reg-rut">RUT (sin puntos ni guión)</label>
+                    <input
+                        type="number"
+                        id="reg-rut"
+                        name="rut"
+                        placeholder="Ej: 12345678"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="reg-nombre">Nombre y Apellidos</label>
+                    <input
+                        type="text"
+                        id="reg-nombre"
+                        name="nombre"
+                        placeholder="Ej: Juan Pérez"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="reg-rol">Rol</label>
+                    <select
+                        id="reg-rol"
+                        name="rol"
+                        required
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; background-color: #fff; color: #000;"
+                    >
+                        <option value="">Seleccione un rol...</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="profesor">Profesor</option>
+                        <option value="personal">Personal Administrativo</option>
+                        <option value="admin">Administrador (Prueba)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Correo Institucional</label>
+                    <input
+                        type="email"
+                        id="reg-email"
+                        name="email"
+                        placeholder="ejemplo@utalca.cl"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="reg-pass">Contraseña</label>
+                    <input
+                        type="password"
+                        id="reg-password"
+                        name="password"
+                        placeholder="Crea tu contraseña"
+                        required
+                    />
+                </div>
+                <div class="input-group">
+                    <label for="reg-confirm">Confirmar Contraseña</label>
+                    <input
+                        type="password"
+                        id="reg-confirm"
+                        name="confirmPassword"
+                        placeholder="Repite tu contraseña"
+                        required
+                    />
+                </div>
+                <p class="error-message"></p>
+                <button type="submit" id="register-btn">Registrarse</button>
+                <div class="register-link">
+                    <a href="index.html">¿Ya tienes una cuenta? Inicia sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reservo: panel para reservar salas de estudio sin choques de horario">
+    <title>Reservo · Panel de reservas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%234f46e5%22/%3E%3Cpath d=%22M9 23V9h7a4.5 4.5 0 0 1 0 9h-7m7 0 5 5%22 stroke=%22white%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css?v=2.0">
+</head>
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand"><span class="brand-mark">R</span><span class="brand-name">Reservo</span></div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <h3>Salas <span class="hint">toca para filtrar</span></h3>
+                <ul id="lista-salas-sidebar">
+                    </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-section">
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar-text">U</div>
+                        <div class="user-details">
+                            <strong class="user-name" id="user-name-display">Cargando...</strong>
+                            <span class="user-role" id="user-role-display">Rol</span>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn-logout" id="btn-logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selector de tema claro/oscuro -->
+                <div class="theme-switcher">
+                    <i class="fa-solid fa-sun"></i>
+                    <label class="switch" aria-label="Cambiar tema claro/oscuro">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="calendar-nav" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="nav-fechas" style="display: flex; align-items: center; gap: 15px;">
+                    <button id="btn-hoy" class="btn-hoy">Hoy</button>
+                    <button id="btn-anterior" aria-label="Mes anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h2 id="mes-actual" style="min-width: 200px; text-align: center;"></h2>
+                    <button id="btn-siguiente" aria-label="Mes siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Display para elección de vista en la app -->
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="view-selector" style="display: flex; gap: 5px;">
+                        <button id="vista-mes" class="btn-vista active">Mes</button>
+                        <button id="vista-semana" class="btn-vista">Semana</button>
+                        <button id="vista-dia" class="btn-vista">Día</button>
+                        <button id="vista-agenda" class="btn-vista">Agenda</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats" aria-label="Resumen de la semana">
+                <div class="stat-card"><i class="fa-solid fa-calendar-week"></i><div><span class="stat-value" id="stat-semana">0</span><span class="stat-label">Reservas esta semana</span></div></div>
+                <div class="stat-card"><i class="fa-solid fa-clock"></i><div><span class="stat-value" id="stat-horas">0 h</span><span class="stat-label">Horas reservadas</span></div></div>
+                <div class="stat-card"><i class="fa-solid fa-door-open"></i><div><span class="stat-value" id="stat-sala">—</span><span class="stat-label">Sala más pedida</span></div></div>
+                <div class="stat-card"><i class="fa-solid fa-forward"></i><div><span class="stat-value" id="stat-proxima">—</span><span class="stat-label">Tu próxima reserva</span></div></div>
+            </section>
+
+            <div id="contenedor-vista-mes" class="sub-vista">
+                <div class="calendar-weekdays">
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mié</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+                <div class="calendar-grid" id="calendario-grid">
+                    </div>
+            </div>
+
+            <div id="contenedor-vista-semana" class="sub-vista" style="display: none;">
+                <div class="calendar-week-view" style="overflow-x: auto;">
+                    <table class="history-table" style="width: 100%; border-collapse: collapse; min-width: 800px; table-layout: fixed;">
+                        <thead>
+                            <tr id="cabecera-semana">
+                                <th style="width: 80px;">Hora</th>
+                                <th>Lun 01</th>
+                                <th>Mar 02</th>
+                                <th>Mié 03</th>
+                                <th>Jue 04</th>
+                                <th>Vie 05</th>
+                                <th>Sáb 06</th>
+                                <th>Dom 07</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grid-semana-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="contenedor-vista-dia" class="sub-vista" style="display: none;">
+                <div class="calendar-day-view" style="overflow-x: auto;">
+                    <table class="history-table" style="width: 100%; border-collapse: collapse; min-width: 600px; table-layout: fixed;">
+                        <thead>
+                            <tr id="cabecera-salas-dia">
+                                <th style="width: 80px;">Hora</th>
+                                </tr>
+                        </thead>
+                        <tbody id="grid-dia-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="contenedor-vista-agenda" class="sub-vista" style="display: none;">
+                <div id="agenda-lista" class="agenda"></div>
+            </div>
+        </main>
+
+        <!-- Formulario de la Reserva -->
+        <div id="modal-reserva" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <h3 style="margin-bottom: 15px;">Nueva Reserva</h3>
+                <form id="form-reserva">
+                    
+                    <div class="form-group">
+                        <label for="fecha-reserva">Fecha Seleccionada</label>
+                        <input type="text" id="fecha-reserva" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sala-select">Sala</label>
+                        <select id="sala-select" required>
+                            </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="width: 50%;">
+                            <label for="hora-inicio">Inicio</label>
+                            <input type="time" id="hora-inicio" min="07:00" max="23:00" step="1800" required>
+                        </div>
+                        <div class="form-group" style="width: 50%;">
+                            <label for="hora-fin">Fin</label>
+                            <input type="time" id="hora-fin" min="07:00" max="23:00" step="1800" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motivo">Motivo</label>
+                        <input type="text" id="motivo" placeholder="Ej: Estudio grupal" required>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" id="delete-btn" class="btn-danger" style="display:none;">Eliminar</button>
+                        <button type="button" id="ics-btn" class="btn-secondary" style="display:none;" title="Descargar para Google Calendar, Outlook o el calendario del celular"><i class="fa-regular fa-calendar-plus"></i> Al calendario</button>
+                        <button type="button" id="cancel-btn" class="btn-secondary">Cancelar</button>
+                        <button type="submit" id="save-btn" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notificación de confirmación -->
+        <div id="notification-toast" class="toast">
+            <p id="notification-text"></p>
+        </div>
+
+    </div>
+    
+    <script src="js/reservas.js"></script>
+</body>
+</html>
